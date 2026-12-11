@@ -1,0 +1,6 @@
+{
+  "name": "Sunsshine Academy",
+  "description": "Sunsshine Academy — Where Ambition Meets Achievement. Educational management platform with Public Showcase, CEO/Admin, Teacher, Student, and Parent portals, 80-mark exams, certificates, fees, and gift wallet.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

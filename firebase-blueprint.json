@@ -1,0 +1,522 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user profile and portal view preferences for a Sunsshine Academy workspace.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "activePortalView": { "type": "string", "enum": ["CEO", "TEACHER", "STUDENT", "PARENT"] },
+        "linkedStudentId": { "type": "string" },
+        "linkedStudentCode": { "type": "string" },
+        "linkedPeerId": { "type": "string" },
+        "linkedTeacherId": { "type": "string" },
+        "linkedTeacherCode": { "type": "string" },
+        "demoSeeded": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "displayName", "activePortalView", "demoSeeded", "createdAt", "updatedAt"]
+    },
+    "Course": {
+      "title": "Course",
+      "description": "Academic, computer, language, science lab, or robotics course managed by the CEO.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "category": { "type": "string", "enum": ["ACADEMIC", "COMPUTER", "SPOKEN_ENGLISH", "FOREIGN_LANGUAGE", "PRACTICAL_SCIENCE", "ROBOTICS_AI"] },
+        "boardOrLevel": { "type": "string" },
+        "duration": { "type": "string" },
+        "monthlyFee": { "type": "integer" },
+        "registrationFee": { "type": "integer" },
+        "teacherName": { "type": "string" },
+        "description": { "type": "string" },
+        "active": { "type": "boolean" },
+        "demoData": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "category", "boardOrLevel", "duration", "monthlyFee", "registrationFee", "teacherName", "active", "demoData", "createdAt", "updatedAt"]
+    },
+    "StudentRecord": {
+      "title": "StudentRecord",
+      "description": "Enrolled student record with generated Student ID, batch, courses, wallet points, and guardian contact.",
+      "type": "object",
+      "properties": {
+        "studentCode": { "type": "string" },
+        "fullName": { "type": "string" },
+        "classLevel": { "type": "string" },
+        "board": { "type": "string" },
+        "batchName": { "type": "string" },
+        "guardianName": { "type": "string" },
+        "guardianPhone": { "type": "string" },
+        "assignedTeacherId": { "type": "string" },
+        "enrolledCourses": { "type": "array" },
+        "active": { "type": "boolean" },
+        "monthlyFeeAmount": { "type": "integer" },
+        "walletPoints": { "type": "integer" },
+        "attendancePercent": { "type": "integer" },
+        "badges": { "type": "array" },
+        "dpBase64": { "type": "string" },
+        "demoData": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentCode", "fullName", "classLevel", "board", "batchName", "guardianName", "guardianPhone", "enrolledCourses", "active", "monthlyFeeAmount", "walletPoints", "attendancePercent", "badges", "demoData", "createdAt", "updatedAt"]
+    },
+    "TeacherRecord": {
+      "title": "TeacherRecord",
+      "description": "Faculty profile with CEO-controlled granular permissions.",
+      "type": "object",
+      "properties": {
+        "teacherCode": { "type": "string" },
+        "fullName": { "type": "string" },
+        "specialization": { "type": "string" },
+        "assignedBatches": { "type": "array" },
+        "phone": { "type": "string" },
+        "canCreateExams": { "type": "boolean" },
+        "canGradeExams": { "type": "boolean" },
+        "canPublishNotices": { "type": "boolean" },
+        "canUploadMaterials": { "type": "boolean" },
+        "active": { "type": "boolean" },
+        "demoData": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["teacherCode", "fullName", "specialization", "assignedBatches", "phone", "canCreateExams", "canGradeExams", "canPublishNotices", "canUploadMaterials", "active", "demoData", "createdAt", "updatedAt"]
+    },
+    "ExamRecord": {
+      "title": "ExamRecord",
+      "description": "80-mark examination with configurable MCQ, SAQ, LAQ, True/False, Fill-in-the-blanks, Matching, and Case-based questions.",
+      "type": "object",
+      "properties": {
+        "examCode": { "type": "string" },
+        "title": { "type": "string" },
+        "subject": { "type": "string" },
+        "classLevel": { "type": "string" },
+        "batchName": { "type": "string" },
+        "examDate": { "type": "string" },
+        "durationMinutes": { "type": "integer" },
+        "totalMarks": { "type": "integer" },
+        "mcqMarks": { "type": "integer" },
+        "saqMarks": { "type": "integer" },
+        "laqMarks": { "type": "integer" },
+        "status": { "type": "string", "enum": ["DRAFT", "PUBLISHED", "RESULTS_PUBLISHED"] },
+        "pdfQuestionUrl": { "type": "string" },
+        "questions": { "type": "array" },
+        "createdBy": { "type": "string" },
+        "demoData": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["examCode", "title", "subject", "classLevel", "batchName", "examDate", "durationMinutes", "totalMarks", "mcqMarks", "saqMarks", "laqMarks", "status", "questions", "createdBy", "demoData", "createdAt", "updatedAt"]
+    },
+    "ExamSubmission": {
+      "title": "ExamSubmission",
+      "description": "Student exam attempt with auto-evaluated MCQ score, teacher SAQ/LAQ grading, and feedback.",
+      "type": "object",
+      "properties": {
+        "examId": { "type": "string" },
+        "examTitle": { "type": "string" },
+        "studentId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "studentCode": { "type": "string" },
+        "answers": { "type": "array" },
+        "mcqScore": { "type": "integer" },
+        "saqScore": { "type": "integer" },
+        "laqScore": { "type": "integer" },
+        "totalScore": { "type": "integer" },
+        "maxMarks": { "type": "integer" },
+        "status": { "type": "string", "enum": ["SUBMITTED", "EVALUATED", "PUBLISHED"] },
+        "teacherFeedback": { "type": "string" },
+        "demoData": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["examId", "examTitle", "studentId", "studentName", "studentCode", "answers", "mcqScore", "saqScore", "laqScore", "totalScore", "maxMarks", "status", "demoData", "createdAt", "updatedAt"]
+    },
+    "AttendanceRecord": {
+      "title": "AttendanceRecord",
+      "description": "Daily attendance record per student and batch.",
+      "type": "object",
+      "properties": {
+        "dateLabel": { "type": "string" },
+        "batchName": { "type": "string" },
+        "studentId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "studentCode": { "type": "string" },
+        "status": { "type": "string", "enum": ["PRESENT", "ABSENT", "LATE"] },
+        "markedBy": { "type": "string" },
+        "demoData": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["dateLabel", "batchName", "studentId", "studentName", "studentCode", "status", "markedBy", "demoData", "createdAt", "updatedAt"]
+    },
+    "FeeRecord": {
+      "title": "FeeRecord",
+      "description": "Monthly tuition or course registration fee invoice and digital payment receipt.",
+      "type": "object",
+      "properties": {
+        "receiptNumber": { "type": "string" },
+        "studentId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "studentCode": { "type": "string" },
+        "feeType": { "type": "string", "enum": ["MONTHLY_TUITION", "COURSE_REGISTRATION", "ANNUAL_FEE"] },
+        "monthLabel": { "type": "string" },
+        "amount": { "type": "integer" },
+        "status": { "type": "string", "enum": ["PENDING", "PAID"] },
+        "paymentMethod": { "type": "string", "enum": ["UPI", "CARD_RAZORPAY", "NET_BANKING", "CASH", "UNPAID"] },
+        "transactionRef": { "type": "string" },
+        "paidAtLabel": { "type": "string" },
+        "demoData": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["receiptNumber", "studentId", "studentName", "studentCode", "feeType", "monthLabel", "amount", "status", "paymentMethod", "demoData", "createdAt", "updatedAt"]
+    },
+    "StudyMaterial": {
+      "title": "StudyMaterial",
+      "description": "PDF notes, video lectures, photo galleries, study links, and homework assignments.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "materialType": { "type": "string", "enum": ["PDF_NOTE", "VIDEO_LECTURE", "PHOTO_GALLERY", "STUDY_LINK", "HOMEWORK"] },
+        "subject": { "type": "string" },
+        "batchName": { "type": "string" },
+        "urlOrRef": { "type": "string" },
+        "summary": { "type": "string" },
+        "uploadedBy": { "type": "string" },
+        "dueDateLabel": { "type": "string" },
+        "demoData": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "materialType", "subject", "batchName", "urlOrRef", "uploadedBy", "demoData", "createdAt", "updatedAt"]
+    },
+    "CertificateRecord": {
+      "title": "CertificateRecord",
+      "description": "Verifiable Sunsshine Academy certificate with QR verification code and Founder/Director signature.",
+      "type": "object",
+      "properties": {
+        "certificateNumber": { "type": "string" },
+        "studentId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "studentCode": { "type": "string" },
+        "courseName": { "type": "string" },
+        "marksObtained": { "type": "integer" },
+        "maxMarks": { "type": "integer" },
+        "percentage": { "type": "number" },
+        "grade": { "type": "string" },
+        "issueDateLabel": { "type": "string" },
+        "directorName": { "type": "string" },
+        "status": { "type": "string", "enum": ["ACTIVE", "REVOKED"] },
+        "verificationHash": { "type": "string" },
+        "demoData": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["certificateNumber", "studentId", "studentName", "studentCode", "courseName", "marksObtained", "maxMarks", "percentage", "grade", "issueDateLabel", "directorName", "status", "verificationHash", "demoData", "createdAt", "updatedAt"]
+    },
+    "WalletTransaction": {
+      "title": "WalletTransaction",
+      "description": "CEO-controlled student Gift Wallet reward points credit or redemption request.",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "studentCode": { "type": "string" },
+        "category": { "type": "string", "enum": ["ACADEMIC", "EXAM_TOPPER", "ATTENDANCE", "SPECIAL_BONUS", "REDEMPTION"] },
+        "pointsDelta": { "type": "integer" },
+        "title": { "type": "string" },
+        "status": { "type": "string", "enum": ["APPROVED", "PENDING_REDEMPTION", "REDEEMED", "REJECTED"] },
+        "note": { "type": "string" },
+        "demoData": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentId", "studentName", "studentCode", "category", "pointsDelta", "title", "status", "demoData", "createdAt", "updatedAt"]
+    },
+    "AnnouncementRecord": {
+      "title": "AnnouncementRecord",
+      "description": "Central academy notice board announcement for students, parents, and teachers.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "category": { "type": "string", "enum": ["EXAM_NOTICE", "CLASS_CANCEL", "HOLIDAY", "FEE_REMINDER", "ADMISSION", "CERTIFICATE", "ACADEMIC_UPDATE"] },
+        "targetAudience": { "type": "string", "enum": ["ALL", "STUDENTS", "PARENTS", "TEACHERS"] },
+        "publishedBy": { "type": "string" },
+        "pinned": { "type": "boolean" },
+        "demoData": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "body", "category", "targetAudience", "publishedBy", "pinned", "demoData", "createdAt", "updatedAt"]
+    },
+    "AdmissionEnquiry": {
+      "title": "AdmissionEnquiry",
+      "description": "Prospective student admission inquiry logged from the public showcase or admin desk.",
+      "type": "object",
+      "properties": {
+        "applicantName": { "type": "string" },
+        "phone": { "type": "string" },
+        "email": { "type": "string" },
+        "interestedProgramme": { "type": "string" },
+        "classLevel": { "type": "string" },
+        "message": { "type": "string" },
+        "status": { "type": "string", "enum": ["NEW", "CONTACTED", "ADMITTED", "CLOSED"] },
+        "demoData": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["applicantName", "phone", "interestedProgramme", "classLevel", "status", "demoData", "createdAt", "updatedAt"]
+    },
+    "DoubtRecord": {
+      "title": "DoubtRecord",
+      "description": "Student or Teacher academic doubt with both Gemini AI answer and CEO (Shibajit Garai) answer.",
+      "type": "object",
+      "properties": {
+        "askedByName": { "type": "string" },
+        "askedByRole": { "type": "string", "enum": ["STUDENT", "TEACHER", "PARENT"] },
+        "subject": { "type": "string" },
+        "question": { "type": "string" },
+        "aiAnswer": { "type": "string" },
+        "ceoAnswer": { "type": "string" },
+        "ceoAnsweredBy": { "type": "string" },
+        "status": { "type": "string", "enum": ["OPEN", "AI_ANSWERED", "CEO_ANSWERED", "RESOLVED"] },
+        "demoData": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["askedByName", "askedByRole", "subject", "question", "status", "demoData", "createdAt", "updatedAt"]
+    },
+    "GiftCouponRecord": {
+      "title": "GiftCouponRecord",
+      "description": "CEO-issued mystery gift number assigned to a specific Student ID. Hidden on a Spin Wheel until spun once by the student.",
+      "type": "object",
+      "properties": {
+        "giftNumber": { "type": "string" },
+        "studentCode": { "type": "string" },
+        "studentName": { "type": "string" },
+        "secretGiftName": { "type": "string" },
+        "wheelSegments": { "type": "array" },
+        "winningSliceIndex": { "type": "integer" },
+        "bonusPoints": { "type": "integer" },
+        "status": { "type": "string", "enum": ["UNSPUN", "REVEALED", "DELIVERED", "REVOKED"] },
+        "issuedBy": { "type": "string" },
+        "ceoNote": { "type": "string" },
+        "revealedAtLabel": { "type": "string" },
+        "demoData": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["giftNumber", "studentCode", "studentName", "secretGiftName", "wheelSegments", "winningSliceIndex", "bonusPoints", "status", "issuedBy", "demoData", "createdAt", "updatedAt"]
+    },
+    "StudentPublicProfile": {
+      "title": "StudentPublicProfile",
+      "description": "Name-and-DP classmate profile for Student Chat & CEO DP visibility (raw Student ID is hashed, never exposed).",
+      "type": "object",
+      "properties": {
+        "peerId": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "classLevel": { "type": "string" },
+        "batchName": { "type": "string" },
+        "codeHash": { "type": "string" },
+        "dpBase64": { "type": "string" },
+        "demoData": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["peerId", "ownerUid", "displayName", "classLevel", "batchName", "codeHash", "demoData", "createdAt", "updatedAt"]
+    },
+    "StudentChatMessage": {
+      "title": "StudentChatMessage",
+      "description": "Real-time student-to-student chat message supporting text and shared images with sender DP avatar.",
+      "type": "object",
+      "properties": {
+        "roomId": { "type": "string" },
+        "senderUid": { "type": "string" },
+        "senderPeerId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "senderDpBase64": { "type": "string" },
+        "recipientPeerId": { "type": "string" },
+        "recipientName": { "type": "string" },
+        "participants": { "type": "array" },
+        "text": { "type": "string" },
+        "imageBase64": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["roomId", "senderUid", "senderPeerId", "senderName", "recipientPeerId", "recipientName", "participants", "createdAt"]
+    },
+    "AcademyShowcasePost": {
+      "title": "AcademyShowcasePost",
+      "description": "CEO-published public front-page showcase post supporting multiple photos, captions, last-year student result highlights, and festival/occasion moments.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "comment": { "type": "string" },
+        "category": { "type": "string", "enum": ["LAST_YEAR_RESULT", "FESTIVAL", "OCCASION", "ACHIEVEMENT", "CAMPUS_EVENT"] },
+        "studentHighlightName": { "type": "string" },
+        "resultHighlight": { "type": "string" },
+        "eventDateLabel": { "type": "string" },
+        "imagesBase64": { "type": "array" },
+        "pinned": { "type": "boolean" },
+        "publishedBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "comment", "category", "imagesBase64", "pinned", "publishedBy", "createdAt", "updatedAt"]
+    },
+    "PdfNoteRecord": {
+      "title": "PdfNoteRecord",
+      "description": "Cloud-shared PDF study note uploaded by CEO or Teacher for students to view and download.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "subject": { "type": "string" },
+        "classLevel": { "type": "string" },
+        "batchName": { "type": "string" },
+        "fileName": { "type": "string" },
+        "fileSizeBytes": { "type": "integer" },
+        "chunkCount": { "type": "integer" },
+        "summary": { "type": "string" },
+        "uploadedBy": { "type": "string" },
+        "uploaderUid": { "type": "string" },
+        "uploaderRole": { "type": "string", "enum": ["CEO", "TEACHER"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "subject", "classLevel", "batchName", "fileName", "fileSizeBytes", "chunkCount", "uploadedBy", "uploaderUid", "uploaderRole", "createdAt", "updatedAt"]
+    },
+    "ProctorRecordingRecord": {
+      "title": "ProctorRecordingRecord",
+      "description": "Cloud-stored student exam camera video recording for post-exam CEO verification.",
+      "type": "object",
+      "properties": {
+        "examId": { "type": "string" },
+        "examCode": { "type": "string" },
+        "examTitle": { "type": "string" },
+        "studentId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "studentCode": { "type": "string" },
+        "studentUid": { "type": "string" },
+        "fileName": { "type": "string" },
+        "mimeType": { "type": "string" },
+        "fileSizeBytes": { "type": "integer" },
+        "durationSeconds": { "type": "integer" },
+        "chunkCount": { "type": "integer" },
+        "appSwitchCount": { "type": "integer" },
+        "thumbnailBase64": { "type": "string" },
+        "verificationStatus": { "type": "string", "enum": ["PENDING_REVIEW", "VERIFIED_CLEAN", "FLAGGED_CHEATING"] },
+        "ceoReviewNote": { "type": "string" },
+        "reviewedBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["examId", "examCode", "examTitle", "studentId", "studentName", "studentCode", "studentUid", "fileName", "mimeType", "fileSizeBytes", "durationSeconds", "chunkCount", "appSwitchCount", "verificationStatus", "createdAt", "updatedAt"]
+    },
+    "AuditLogRecord": {
+      "title": "AuditLogRecord",
+      "description": "Immutable administrative audit trail record.",
+      "type": "object",
+      "properties": {
+        "actorRole": { "type": "string" },
+        "action": { "type": "string" },
+        "targetEntity": { "type": "string" },
+        "details": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorRole", "action", "targetEntity", "details", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/academy_showcase/{postId}": {
+      "schema": { "$ref": "#/entities/AcademyShowcasePost" },
+      "description": "Public front-page gallery posts published by CEO Shibajit Garai (last year results, festivals, occasions, achievements)."
+    },
+    "/academy_pdf_notes/{noteId}": {
+      "schema": { "$ref": "#/entities/PdfNoteRecord" },
+      "description": "Shared PDF study notes uploaded by CEO or verified Teachers for students to view and download."
+    },
+    "/proctor_recordings/{recordingId}": {
+      "schema": { "$ref": "#/entities/ProctorRecordingRecord" },
+      "description": "Cloud-stored student exam camera recordings accessible exclusively by the student and CEO for post-exam verification."
+    },
+    "/gift_coupons/{giftNumber}": {
+      "schema": { "$ref": "#/entities/GiftCouponRecord" },
+      "description": "CEO-issued mystery gift numbers assigned per Student ID for the interactive Spin Wheel."
+    },
+    "/student_profiles/{peerId}": {
+      "schema": { "$ref": "#/entities/StudentPublicProfile" },
+      "description": "Public student chat directory (display names and DP avatars only; raw Student ID never exposed)."
+    },
+    "/student_chats/{roomId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/StudentChatMessage" },
+      "description": "Real-time 1-on-1 student chat messages and shared photos."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Authenticated user profile and workspace state."
+    },
+    "/users/{userId}/courses/{courseId}": {
+      "schema": { "$ref": "#/entities/Course" },
+      "description": "Academy course catalog."
+    },
+    "/users/{userId}/students/{studentId}": {
+      "schema": { "$ref": "#/entities/StudentRecord" },
+      "description": "Student directory and profiles."
+    },
+    "/users/{userId}/teachers/{teacherId}": {
+      "schema": { "$ref": "#/entities/TeacherRecord" },
+      "description": "Teacher accounts and permission toggles."
+    },
+    "/users/{userId}/exams/{examId}": {
+      "schema": { "$ref": "#/entities/ExamRecord" },
+      "description": "80-mark examinations and questions."
+    },
+    "/users/{userId}/submissions/{submissionId}": {
+      "schema": { "$ref": "#/entities/ExamSubmission" },
+      "description": "Student exam attempts and evaluated results."
+    },
+    "/users/{userId}/attendance/{attendanceId}": {
+      "schema": { "$ref": "#/entities/AttendanceRecord" },
+      "description": "Daily attendance records."
+    },
+    "/users/{userId}/fees/{feeId}": {
+      "schema": { "$ref": "#/entities/FeeRecord" },
+      "description": "Tuition fee invoices and payment receipts."
+    },
+    "/users/{userId}/materials/{materialId}": {
+      "schema": { "$ref": "#/entities/StudyMaterial" },
+      "description": "PDF notes, videos, photos, study links, and homework."
+    },
+    "/users/{userId}/certificates/{certId}": {
+      "schema": { "$ref": "#/entities/CertificateRecord" },
+      "description": "Issued certificates with QR verification hashes."
+    },
+    "/users/{userId}/wallet_logs/{logId}": {
+      "schema": { "$ref": "#/entities/WalletTransaction" },
+      "description": "Gift Wallet reward points ledger and redemptions."
+    },
+    "/users/{userId}/announcements/{noticeId}": {
+      "schema": { "$ref": "#/entities/AnnouncementRecord" },
+      "description": "Academy announcements and notifications."
+    },
+    "/users/{userId}/enquiries/{enquiryId}": {
+      "schema": { "$ref": "#/entities/AdmissionEnquiry" },
+      "description": "Admission enquiries."
+    },
+    "/users/{userId}/doubts/{doubtId}": {
+      "schema": { "$ref": "#/entities/DoubtRecord" },
+      "description": "Doubt clearing box entries answered by Gemini AI and CEO Shibajit Garai."
+    },
+    "/users/{userId}/audit_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLogRecord" },
+      "description": "Append-only administrative audit logs."
+    }
+  }
+}

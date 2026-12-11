@@ -1,0 +1,15 @@
+{
+  "name": "sunsshine-academy-certificate-generator",
+  "version": "1.0.0",
+  "description": "Server-side PDFKit certificate generator with cryptographic QR code verification for Sunsshine Academy",
+  "main": "services/certificatePdfGenerator.js",
+  "scripts": {
+    "generate:sample": "node generateCertificateCli.js",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "pdfkit": "^0.15.2",
+    "qrcode": "^1.5.4"
+  }
+}
